@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>오늘의 생필품 최저가 15선</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --surface-sub: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-sub: #475569;
+    --text-muted: #64748b;
+    --accent: #1d4ed8;
+    --accent-hover: #1e40af;
+    --accent-soft: #eff6ff;
+    --coupang: #e11d48;
+    --coupang-soft: #fff1f2;
+    --toss: #0064ff;
+    --toss-soft: #eff6ff;
+    --discount-bg: #fff7ed;
+    --discount-text: #ea580c;
+    --radius: 16px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    --shadow-hover: 0 10px 24px rgba(15, 23, 42, 0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-sub: #1e293b;
+      --border: #1f2937;
+      --text: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --coupang: #fb7185;
+      --coupang-soft: rgba(244, 63, 94, 0.14);
+      --toss: #60a5fa;
+      --toss-soft: rgba(59, 130, 246, 0.14);
+      --discount-bg: rgba(234, 88, 12, 0.16);
+      --discount-text: #fb923c;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: calc(40px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: color-mix(in srgb, var(--surface) 90%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 14.5px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .brand-logo {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .btn-pill {
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-sub);
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .btn-pill.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 24px 16px 0;
+  }
+
+  /* Hero */
+  .hero {
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+    margin-bottom: 8px;
+  }
+  .hero-sub {
+    color: var(--text-sub);
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+  .disclosure {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* Controls */
+  .controls-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 22px 0 12px;
+  }
+  .controls-head h2 {
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .controls-head span {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .cat-btn {
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-sub);
+    transition: all 0.15s;
+  }
+  .cat-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .cat-btn .cnt {
+    opacity: 0.75;
+    font-weight: 600;
+    margin-left: 3px;
+  }
+  .search-sort {
+    display: flex;
+    gap: 8px;
+    flex: 1 1 260px;
+    justify-content: flex-end;
+  }
+  .search-input {
+    flex: 1;
+    max-width: 240px;
+    min-width: 140px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    outline: none;
+  }
+  .search-input:focus {
+    border-color: var(--accent);
+  }
+  .sort-select {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    outline: none;
+  }
+
+  /* Admin Bar */
+  .admin-bar {
+    display: none;
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .admin-bar.open { display: flex; }
+  .admin-info {
+    font-size: 13px;
+    color: var(--text);
+  }
+  .admin-info strong { font-weight: 800; }
+  .admin-btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-primary-sm {
+    padding: 8px 13px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .btn-outline-sm {
+    padding: 8px 13px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.16s, box-shadow 0.16s;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+  }
+  .card-visual {
+    height: 132px;
+    background: var(--surface-sub);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 16px;
+  }
+  .unit-chip {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-sub);
+  }
+  .card-body {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 8px;
+  }
+  .badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .badge.coupang { background: var(--coupang-soft); color: var(--coupang); }
+  .badge.toss { background: var(--toss-soft); color: var(--toss); }
+  .badge.kind { background: var(--surface-sub); color: var(--text-muted); }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.38;
+    letter-spacing: -0.01em;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .card-desc {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: auto;
+    padding-top: 4px;
+  }
+  .price-now {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .price-orig {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-decoration: line-through;
+  }
+  .price-disc {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--discount-bg);
+    color: var(--discount-text);
+  }
+  .btn-check {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-sub);
+    text-align: center;
+  }
+  .btn-check:hover { background: var(--surface-sub); }
+
+  .btn-buy {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #fff;
+    text-align: center;
+    display: block;
+  }
+  .btn-buy.coupang { background: var(--accent); }
+  .btn-buy.coupang:hover { background: var(--accent-hover); }
+  .btn-buy.toss { background: var(--toss); }
+  .btn-buy.nolink {
+    background: var(--surface-sub);
+    color: var(--text-muted);
+    border: 1px dashed var(--border);
+  }
+
+  .link-editor {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--border);
+  }
+  .link-editor.open { display: flex; }
+  .link-input {
+    width: 100%;
+    padding: 7px 9px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text);
+    font-size: 12px;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 60;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    max-width: 460px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .modal-head h3 {
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+  .modal-close {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    background: var(--surface-sub);
+    font-size: 16px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .modal-sec {
+    margin-bottom: 14px;
+  }
+  .modal-sec h4 {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .modal-sec p, .modal-sec li {
+    font-size: 13.5px;
+    color: var(--text-sub);
+    line-height: 1.55;
+  }
+  .modal-sec ul {
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .toast {
+    position: fixed;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s;
+    z-index: 80;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-logo">최</div>
+      <span>오늘의 생필품 최저가</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn-pill" id="copy-promo-btn">홍보글 복사</button>
+      <button class="btn-pill" id="toggle-admin-btn">링크 편집</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>오늘 바로 담는 생필품 최저가 15선</h1>
+    <p class="hero-sub">2026년 12월 9일 쿠팡 골드박스·단가최저가와 토스쇼핑 오늘의 특가를 단위당 가격까지 한눈에 비교해 보세요.</p>
+    <div class="disclosure">
+      이 페이지는 쿠팡 파트너스 및 토스 쇼핑쉐어 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다. 가격·재고는 실시간으로 변동될 수 있습니다.
+    </div>
+  </section>
+
+  <section class="admin-bar" id="admin-bar">
+    <div class="admin-info">
+      <strong>내 제휴 링크 관리 모드</strong> · 각 상품 카드 아래 칸에 본인 쿠팡파트너스/토스 링크를 붙여 넣으면 자동 저장돼요.
+    </div>
+    <div class="admin-btns">
+      <button class="btn-primary-sm" id="export-html-btn">배포용 HTML 저장</button>
+    </div>
+  </section>
+
+  <div class="controls-head">
+    <h2 id="count-label">상품 15개</h2>
+    <span>2026-12-09 오전 기준</span>
+  </div>
+
+  <div class="controls-row">
+    <div class="cats" id="cat-group">
+      <button class="cat-btn active" data-cat="all">전체 <span class="cnt">15</span></button>
+      <button class="cat-btn" data-cat="goldbox">쿠팡 골드박스 <span class="cnt">5</span></button>
+      <button class="cat-btn" data-cat="unit">쿠팡 단가최저 <span class="cnt">5</span></button>
+      <button class="cat-btn" data-cat="toss">토스 특가 <span class="cnt">5</span></button>
+    </div>
+    <div class="search-sort">
+      <input type="search" class="search-input" id="search-input" placeholder="상품명·품목 검색">
+      <select class="sort-select" id="sort-select" aria-label="정렬">
+        <option value="rec">추천순</option>
+        <option value="low">낮은 가격순</option>
+        <option value="disc">할인율 높은순</option>
+      </select>
+    </div>
+  </div>
+
+  <section class="grid" id="product-grid"></section>
+
+  <footer class="footer">
+    <div>기준일: 2026년 12월 9일 오전 집계 (골드박스 투데이 · 단가계산소 · 투데모아 · 세이보)</div>
+    <div>구매 전 판매 페이지에서 최종 가격, 와우/무료배송 조건, 수량을 한 번 더 확인하세요.</div>
+  </footer>
+</main>
+
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3 id="modal-title"></h3>
+      <button class="modal-close" id="modal-close" aria-label="닫기">×</button>
+    </div>
+    <div class="modal-sec">
+      <h4>선택 이유</h4>
+      <p id="modal-reason"></p>
+    </div>
+    <div class="modal-sec">
+      <h4>구매 전 체크포인트</h4>
+      <ul id="modal-checks"></ul>
+    </div>
+    <a class="btn-buy coupang" id="modal-buy-btn" target="_blank" rel="noopener noreferrer">상품 보러가기</a>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="promo-backdrop">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3>단톡방·SNS용 홍보 문구</h3>
+      <button class="modal-close" id="promo-close" aria-label="닫기">×</button>
+    </div>
+    <div class="modal-sec">
+      <p style="margin-bottom:8px;">아래 문구를 길게 눌러 복사해서 바로 올리실 수 있어요.</p>
+      <textarea id="promo-text" readonly rows="6" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--surface-sub);color:var(--text);font-size:13px;line-height:1.5;resize:none;"></textarea>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ITEMS = [
+  {
+    id: "gb_1",
+    cat: "goldbox",
+    platform: "쿠팡 골드박스",
+    kind: "제습제",
+    icon: "humidity",
+    title: "물먹는뽀송 매일매일이 뽀송한 스탠드형 제습제 빅 본품, 250g, 10개",
+    desc: "옷장·신발장용 대용량 스탠드 제습제 10입",
+    price: 11810,
+    orig: 21900,
+    disc: 46,
+    unit: "개당 1,181원",
+    reason: "겨울철 결로와 옷장 눅눅함 잡기 좋은 250g 스탠드형 제습제입니다. 골드박스 특가로 정가 대비 46% 낮아졌습니다.",
+    checks: [
+      "와우회원 기준 11,810원(일반 13,900원)인지 확인하세요.",
+      "본품 250g × 10개 구성인지 주문 옵션을 확인하세요.",
+      "밀폐된 옷장·서랍·신발장 크기에 맞춰 배치하세요."
+    ],
+    url: ""
+  },
+  {
+    id: "gb_2",
+    cat: "goldbox",
+    platform: "쿠팡 골드박스",
+    kind: "구강용품",
+    icon: "brush",
+    title: "센토 프라임 바이브 딥클린 듀얼 초미세 탄력모 칫솔, 1개, 20개입",
+    desc: "가족용 20개입 초미세모 칫솔 묶음",
+    price: 10940,
+    orig: 26500,
+    disc: 58,
+    unit: "개당 547원",
+    reason: "온 가족이 쓰거나 쟁여두기 좋은 20개입 구성으로, 개당 547원 수준이라 가성비가 뛰어납니다.",
+    checks: [
+      "와우 특가 10,940원 적용 여부를 확인하세요.",
+      "초미세모 선호도에 맞는지(부드러운 모 기준) 체크하세요."
+    ],
+    url: ""
+  },
+  {
+    id: "gb_3",
+    cat: "goldbox",
+    platform: "쿠팡 골드박스",
+    kind: "생활세정",
+    icon: "soap",
+    title: "온더바디 코튼풋 발을 씻자 풋샴푸 레몬민트향 에코 리필팩, 500ml, 4개",
+    desc: "재구매율 높은 풋샴푸 대용량 리필 4팩",
+    price: 17900,
+    orig: 47600,
+    disc: 62,
+    unit: "개당 4,475원",
+    reason: "일반 리필 대비 할인 폭(62%)이 큰 편이라 기존에 쓰시던 가정에서 미리 쟁여두기 좋은 특가입니다.",
+    checks: [
+      "본품 거품 용기가 집에 있는지 확인하세요(리필팩 구성).",
+      "레몬민트향 단일 옵션인지 확인 후 주문하세요."
+    ],
+    url: ""
+  },
+  {
+    id: "gb_4",
+    cat: "goldbox",
+    platform: "쿠팡 골드박스",
+    kind: "물티슈",
+    icon: "wipe",
+    title: "베베숲 오리진 유아물티슈 캡형, 50g, 100매, 10개",
+    desc: "육아·생활 겸용 베베숲 캡형 10팩",
+    price: 10900,
+    orig: 17900,
+    disc: 39,
+    unit: "팩당 1,090원",
+    reason: "인지도가 높은 베베숲 오리진 라인을 팩당 1,090원대로 내려 잡을 수 있는 골드박스 특가입니다.",
+    checks: [
+      "평량 50g(가볍게 쓰기 좋은 두께)인지 확인하세요.",
+      "캡형 100매 × 10팩 구성과 유통기한을 확인하세요."
+    ],
+    url: ""
+  },
+  {
+    id: "gb_5",
+    cat: "goldbox",
+    platform: "쿠팡 골드박스",
+    kind: "생수",
+    icon: "water",
+    title: "CRYSTAL 생수 무라벨, 500ml, 40개",
+    desc: "외출·회사 휴대용 무라벨 500ml 40병",
+    price: 6990,
+    orig: 8230,
+    disc: 15,
+    unit: "병당 175원",
+    reason: "무라벨이라 분리수거가 편하고 500ml 40병이 6,990원으로 부담 없이 쟁여두기 좋습니다.",
+    checks: [
+      "와우회원 6,990원 / 일반 8,230원 가격 차이를 확인하세요.",
+      "20입 2박스 배송 시 현관 보관 공간을 미리 비워두세요."
+    ],
+    url: ""
+  },
+  {
+    id: "un_1",
+    cat: "unit",
+    platform: "쿠팡 단가최저",
+    kind: "생수",
+    icon: "water",
+    title: "탐사 생수 2L × 36개",
+    desc: "배송비 포함 1L당 222원 최상위 가성비",
+    price: 15990,
+    orig: 0,
+    disc: 0,
+    unit: "222원/1L",
+    reason: "12월 9일 오전 기준 2L 대용량 생수 중 단위당 가격이 가장 낮은 수준(1L당 222원)입니다.",
+    checks: [
+      "6개입 6묶음(총 72kg)이라 수령·보관 동선을 확인하세요.",
+      "무라벨 옵션 여부와 배송일을 체크하세요."
+    ],
+    url: ""
+  },
+  {
+    id: "un_2",
+    cat: "unit",
+    platform: "쿠팡 단가최저",
+    kind: "휴지",
+    icon: "tissue",
+    title: "코멧 두루마리 휴지 30m × 60롤",
+    desc: "1m당 12.2원 · 일반회원도 무료배송",
+    price: 21990,
+    orig: 0,
+    disc: 0,
+    unit: "12.2원/1m",
+    reason: "30m 60롤 대용량으로 미터당 단가(12.2원)가 낮고, 와우회원이 아니어도 무료배송 조건입니다.",
+    checks: [
+      "30롤 2팩 부피가 크므로 베란다/다용도실 보관 공간을 확인하세요.",
+      "겹수(3겹)와 엠보싱 사양을 확인하세요."
+    ],
+    url: ""
+  },
+  {
+    id: "un_3",
+    cat: "unit",
+    platform: "쿠팡 단가최저",
+    kind: "물티슈",
+    icon: "wipe",
+    title: "땡큐 물티슈 2000장",
+    desc: "1장당 7원 · 청소·다용도 대용량",
+    price: 13990,
+    orig: 0,
+    disc: 0,
+    unit: "7원/1장",
+    reason: "장당 7원으로 식탁·바닥·생활 청소용으로 아낌없이 쓰기 좋은 단가 1위권 물티슈입니다.",
+    checks: [
+      "두께감보다는 가성비·대용량(100매×20팩 등) 위주인지 확인하세요.",
+      "캡형/리필형 여부를 주문 전 확인하세요."
+    ],
+    url: ""
+  },
+  {
+    id: "un_4",
+    cat: "unit",
+    platform: "쿠팡 단가최저",
+    kind: "세탁세제",
+    icon: "detergent",
+    title: "탐사 액체세제 2.5L × 4개",
+    desc: "1L당 1,099원 · 총 10L 대용량",
+    price: 10990,
+    orig: 0,
+    disc: 0,
+    unit: "1,099원/1L",
+    reason: "총 10L 액체세제를 1만 원 초반대(1L당 1,099원)에 구매할 수 있어 빨래 양이 많은 가정에 알맞습니다.",
+    checks: [
+      "드럼/일반 겸용인지 사용 중인 세탁기 규격을 확인하세요.",
+      "2.5L 용기 무게가 있어 계량컵이나 소분 용기를 함께 쓰면 편합니다."
+    ],
+    url: ""
+  },
+  {
+    id: "un_5",
+    cat: "unit",
+    platform: "쿠팡 단가최저",
+    kind: "식품",
+    icon: "rice",
+    title: "곰곰 즉석밥 36개",
+    desc: "개당 861원 · 일반회원도 무료배송",
+    price: 30990,
+    orig: 0,
+    disc: 0,
+    unit: "861원/1개",
+    reason: "개당 861원으로 1인분 기준 단가가 매우 낮고 비와우 회원도 무료배송이 적용됩니다.",
+    checks: [
+      "개당 중량(210g 기준 여부)과 소비기한을 확인하세요.",
+      "36개 박스 보관 자리를 미리 확인하세요."
+    ],
+    url: ""
+  },
+  {
+    id: "ts_1",
+    cat: "toss",
+    platform: "토스 오늘의특가",
+    kind: "생수",
+    icon: "water",
+    title: "스파클 생수, 무라벨, 1L, 24개",
+    desc: "냉장고 수납 딱 좋은 1L × 24병 특가",
+    price: 7360,
+    orig: 11870,
+    disc: 38,
+    unit: "307원/1L",
+    reason: "2L는 무겁고 500ml는 부족할 때 가장 손이 잘 가는 1L 규격이 38% 할인가로 올라왔습니다.",
+    checks: [
+      "토스쇼핑 선착순/오늘의특가 수량 마감 전인지 확인하세요.",
+      "무료배송 조건과 도착 예정일을 체크하세요."
+    ],
+    url: "https://toss.shopping/_m/TcNNI6ub"
+  },
+  {
+    id: "ts_2",
+    cat: "toss",
+    platform: "토스 오늘의특가",
+    kind: "생수",
+    icon: "water",
+    title: "스파클 생수, 무라벨, 500ml, 60병",
+    desc: "병당 159원 · 47% 할인 대용량 묶음",
+    price: 9520,
+    orig: 17960,
+    disc: 47,
+    unit: "병당 159원",
+    reason: "500ml 소형 생수를 병당 159원꼴로 구할 수 있어 등교·출근·외출용으로 쟁여두기 좋습니다.",
+    checks: [
+      "60병(20병×3박스) 수령 시 무게를 고려하세요.",
+      "토스페이/포인트 추가 할인 적용 여부를 확인하세요."
+    ],
+    url: "https://toss.shopping/_m/bEBPboO2"
+  },
+  {
+    id: "ts_3",
+    cat: "toss",
+    platform: "토스 오늘의특가",
+    kind: "휴지",
+    icon: "tissue",
+    title: "숨 데일리 화장지, 천연펄프, 3겹, 30m, 30롤, 2팩",
+    desc: "천연펄프 3겹 60롤 · 롤당 275원",
+    price: 16500,
+    orig: 26600,
+    disc: 38,
+    unit: "롤당 275원",
+    reason: "100% 천연펄프 3겹 30m 60롤이 16,500원으로, 일반 마트 행사가보다도 저렴한 편입니다.",
+    checks: [
+      "30롤 2팩(총 60롤) 구성인지 옵션명을 확인하세요.",
+      "무형광·천연펄프 표기를 확인하세요."
+    ],
+    url: "https://toss.shopping/_m/Zzr1tkof"
+  },
+  {
+    id: "ts_4",
+    cat: "toss",
+    platform: "토스 오늘의특가",
+    kind: "구강용품",
+    icon: "brush",
+    title: "지그비 고불소 구취케어 치약, 아쿠아민트향, 117g, 8개",
+    desc: "75% 할인 · 개당 1,864원 고불소 치약",
+    price: 14910,
+    orig: 59600,
+    disc: 75,
+    unit: "개당 1,864원",
+    reason: "충치 예방에 도움 되는 고불소(1450ppm급 등 상세표기 확인) 치약 8개를 75% 할인된 가격에 구매할 수 있습니다.",
+    checks: [
+      "고불소 제품이므로 어린이 사용 시 권장 연령·사용량을 확인하세요.",
+      "8개 묶음 구성과 유통기한을 체크하세요."
+    ],
+    url: "https://toss.shopping/_m/TcNNI6ub"
+  },
+  {
+    id: "ts_5",
+    cat: "toss",
+    platform: "토스 오늘의특가",
+    kind: "주방용품",
+    icon: "bag",
+    title: "바덴하임 몽실이 슬라이딩 지퍼백, 소 20+중 20+대 15+특대 12매, 1세트",
+    desc: "4가지 사이즈 총 67매 슬라이딩 지퍼백",
+    price: 8900,
+    orig: 19800,
+    disc: 55,
+    unit: "매당 133원",
+    reason: "냉동실·식재료 보관부터 여행 짐 정리까지 활용도 높은 슬라이딩 지퍼백 4종 세트입니다.",
+    checks: [
+      "소·중·대·특대 매수 합계(67매)를 확인하세요.",
+      "전자레인지 해동 가능 여부 등 재질 안내를 확인하세요."
+    ],
+    url: "https://toss.shopping/_m/1DGm6aEl"
+  }
+];
+
+const SVGS = {
+  water: '<svg width="58" height="58" viewBox="0 0 64 64" fill="none"><path d="M32 8C32 8 16 26 16 38C16 46.8366 23.1634 54 32 54C40.8366 54 48 46.8366 48 38C48 26 32 8 32 8Z" fill="#3B82F6" fill-opacity="0.18" stroke="#2563EB" stroke-width="3"/><path d="M25 40C25 43.866 28.134 47 32 47" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/></svg>',
+  tissue: '<svg width="58" height="58" viewBox="0 0 64 64" fill="none"><rect x="16" y="16" width="32" height="32" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="2.5"/><ellipse cx="32" cy="20" rx="16" ry="5" fill="#F8FAFC" stroke="#64748B" stroke-width="2.5"/><ellipse cx="32" cy="20" rx="5" ry="1.8" fill="#64748B"/></svg>',
+  wipe: '<svg width="58" height="58" viewBox="0 0 64 64" fill="none"><rect x="12" y="22" width="40" height="24" rx="6" fill="#38BDF8" fill-opacity="0.2" stroke="#0284C7" stroke-width="2.5"/><rect x="23" y="16" width="18" height="8" rx="3" fill="#BAE6FD" stroke="#0284C7" stroke-width="2.5"/><path d="M20 34H44" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round"/></svg>',
+  detergent: '<svg width="58" height="58" viewBox="0 0 64 64" fill="none"><path d="M24 14H40V20L46 26V50C46 52.2 44.2 54 42 54H22C19.8 54 18 52.2 18 50V26L24 20V14Z" fill="#6366F1" fill-opacity="0.18" stroke="#4F46E5" stroke-width="2.5"/><rect x="26" y="8" width="12" height="6" rx="2" fill="#4F46E5"/><circle cx="32" cy="38" r="7" fill="#4F46E5" fill-opacity="0.25"/></svg>',
+  rice: '<svg width="58" height="58" viewBox="0 0 64 64" fill="none"><path d="M14 30H50C50 42 42 50 32 50C22 50 14 42 14 30Z" fill="#F59E0B" fill-opacity="0.2" stroke="#D97706" stroke-width="2.5"/><path d="M18 30C20 22 25 18 32 18C39 18 44 22 46 30" stroke="#D97706" stroke-width="2.5"/></svg>',
+  humidity: '<svg width="58" height="58" viewBox="0 0 64 64" fill="none"><rect x="18" y="14" width="28" height="36" rx="7" fill="#06B6D4" fill-opacity="0.16" stroke="#0891B2" stroke-width="2.5"/><path d="M18 36H46" stroke="#0891B2" stroke-width="2" stroke-dasharray="3 3"/><circle cx="32" cy="25" r="4" fill="#0891B2" fill-opacity="0.4"/></svg>',
+  brush: '<svg width="58" height="58" viewBox="0 0 64 64" fill="none"><path d="M14 46L44 16" stroke="#0D9488" stroke-width="5" stroke-linecap="round"/><rect x="40" y="12" width="12" height="8" rx="2" transform="rotate(-45 40 12)" fill="#99F6E4" stroke="#0D9488" stroke-width="2"/></svg>',
+  soap: '<svg width="58" height="58" viewBox="0 0 64 64" fill="none"><rect x="20" y="22" width="24" height="28" rx="6" fill="#10B981" fill-opacity="0.18" stroke="#059669" stroke-width="2.5"/><path d="M32 12V22M26 12H38" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/></svg>',
+  bag: '<svg width="58" height="58" viewBox="0 0 64 64" fill="none"><rect x="16" y="14" width="32" height="38" rx="4" fill="#8B5CF6" fill-opacity="0.15" stroke="#7C3AED" stroke-width="2.5"/><path d="M16 22H48" stroke="#7C3AED" stroke-width="2.5"/><rect x="34" y="19" width="8" height="6" rx="2" fill="#7C3AED"/></svg>'
+};
+
+const STORAGE_PREFIX = "rao_deals_link_";
+let activeCat = "all";
+let adminMode = false;
+
+function getSavedLink(id) {
+  const item = ITEMS.find(x => x.id === id);
+  try {
+    const saved = localStorage.getItem(STORAGE_PREFIX + id);
+    return saved !== null ? saved : (item?.url || "");
+  } catch {
+    return item?.url || "";
+  }
+}
+
+function saveLink(id, val) {
+  try {
+    localStorage.setItem(STORAGE_PREFIX + id, val.trim());
+  } catch {}
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+function formatPrice(n) {
+  return n.toLocaleString("ko-KR") + "원";
+}
+
+function render() {
+  const q = document.getElementById("search-input").value.trim().toLowerCase();
+  const sort = document.getElementById("sort-select").value;
+  let list = ITEMS.filter(it => {
+    const catOk = activeCat === "all" || it.cat === activeCat;
+    const qOk = !q || it.title.toLowerCase().includes(q) || it.desc.toLowerCase().includes(q) || it.kind.toLowerCase().includes(q);
+    return catOk && qOk;
+  });
+
+  if (sort === "low") list = [...list].sort((a, b) => a.price - b.price);
+  else if (sort === "disc") list = [...list].sort((a, b) => b.disc - a.disc);
+
+  document.getElementById("count-label").textContent = `상품 ${list.length}개`;
+  const grid = document.getElementById("product-grid");
+  grid.innerHTML = "";
+
+  list.forEach(it => {
+    const isToss = it.cat === "toss";
+    const link = getSavedLink(it.id);
+    const card = document.createElement("article");
+    card.className = "card";
+
+    card.innerHTML = `
+      <div class="card-visual">
+        ${SVGS[it.icon] || SVGS.water}
+        <span class="unit-chip">${it.unit}</span>
+      </div>
+      <div class="card-body">
+        <div class="badges">
+          <span class="badge ${isToss ? "toss" : "coupang"}">${it.platform}</span>
+          <span class="badge kind">${it.kind}</span>
+        </div>
+        <h3 class="card-title">${it.title}</h3>
+        <p class="card-desc">${it.desc}</p>
+        <div class="price-row">
+          <strong class="price-now">${formatPrice(it.price)}</strong>
+          ${it.orig > 0 ? `<span class="price-orig">${formatPrice(it.orig)}</span>` : ""}
+          ${it.disc > 0 ? `<span class="price-disc">${it.disc}%</span>` : ""}
+        </div>
+        <button class="btn-check" data-modal="${it.id}">선택 이유·체크포인트 ›</button>
+        ${link
+          ? `<a class="btn-buy ${isToss ? "toss" : "coupang"}" href="${link}" target="_blank" rel="noopener noreferrer">${isToss ? "토스쇼핑에서 보기" : "쿠팡에서 보기"}</a>`
+          : `<button class="btn-buy nolink" data-edit="${it.id}">제휴 링크 등록하기</button>`
+        }
+        <div class="link-editor ${adminMode ? "open" : ""}">
+          <input class="link-input" type="url" placeholder="https://link.coupang.com/... 또는 토스 링크" value="${link}" data-link-id="${it.id}">
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  grid.querySelectorAll("[data-modal]").forEach(btn => {
+    btn.addEventListener("click", () => openModal(btn.dataset.modal));
+  });
+  grid.querySelectorAll("[data-edit]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (!adminMode) toggleAdmin(true);
+      const inp = grid.querySelector(`[data-link-id="${btn.dataset.edit}"]`);
+      if (inp) inp.focus();
+    });
+  });
+  grid.querySelectorAll("[data-link-id]").forEach(inp => {
+    inp.addEventListener("change", () => {
+      saveLink(inp.dataset.linkId, inp.value);
+      showToast("링크가 저장되었어요");
+      render();
+    });
+  });
+}
+
+function openModal(id) {
+  const it = ITEMS.find(x => x.id === id);
+  if (!it) return;
+  document.getElementById("modal-title").textContent = it.title;
+  document.getElementById("modal-reason").textContent = it.reason;
+  const ul = document.getElementById("modal-checks");
+  ul.innerHTML = it.checks.map(c => `<li>${c}</li>`).join("");
+
+  const buyBtn = document.getElementById("modal-buy-btn");
+  const link = getSavedLink(it.id);
+  const isToss = it.cat === "toss";
+  buyBtn.className = `btn-buy ${isToss ? "toss" : "coupang"}`;
+  if (link) {
+    buyBtn.href = link;
+    buyBtn.textContent = isToss ? "토스쇼핑에서 보기" : "쿠팡에서 보기";
+    buyBtn.onclick = null;
+  } else {
+    buyBtn.removeAttribute("href");
+    buyBtn.textContent = "제휴 링크 먼저 등록하기";
+    buyBtn.onclick = () => {
+      closeModal();
+      if (!adminMode) toggleAdmin(true);
+    };
+  }
+  document.getElementById("modal-backdrop").classList.add("open");
+}
+
+function closeModal() {
+  document.getElementById("modal-backdrop").classList.remove("open");
+}
+
+function toggleAdmin(force) {
+  adminMode = typeof force === "boolean" ? force : !adminMode;
+  document.getElementById("admin-bar").classList.toggle("open", adminMode);
+  document.getElementById("toggle-admin-btn").classList.toggle("active", adminMode);
+  render();
+}
+
+document.getElementById("cat-group").addEventListener("click", e => {
+  const btn = e.target.closest(".cat-btn");
+  if (!btn) return;
+  document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  activeCat = btn.dataset.cat;
+  render();
+});
+document.getElementById("search-input").addEventListener("input", render);
+document.getElementById("sort-select").addEventListener("change", render);
+document.getElementById("toggle-admin-btn").addEventListener("click", () => toggleAdmin());
+document.getElementById("modal-close").addEventListener("click", closeModal);
+document.getElementById("modal-backdrop").addEventListener("click", e => {
+  if (e.target.id === "modal-backdrop") closeModal();
+});
+
+document.getElementById("copy-promo-btn").addEventListener("click", () => {
+  const text = [
+    "🛒 12월 9일 오늘의 생필품 최저가 정리!",
+    "• 쿠팡: 탐사 생수 2L×36개(1L 222원) / 코멧 휴지 60롤(21,990원) / 베베숲 물티슈 10팩(10,900원)",
+    "• 토스: 스파클 1L×24병(7,360원) / 숨 3겹 휴지 60롤(16,500원) / 지그비 치약 8개(14,910원)",
+    "단가 비교부터 체크포인트까지 한눈에 모아뒀어요 👇"
+  ].join("\n");
+  const ta = document.getElementById("promo-text");
+  ta.value = text;
+  document.getElementById("promo-backdrop").classList.add("open");
+  ta.focus();
+  ta.select();
+});
+document.getElementById("promo-close").addEventListener("click", () => {
+  document.getElementById("promo-backdrop").classList.remove("open");
+});
+document.getElementById("promo-backdrop").addEventListener("click", e => {
+  if (e.target.id === "promo-backdrop") document.getElementById("promo-backdrop").classList.remove("open");
+});
+
+document.getElementById("export-html-btn").addEventListener("click", () => {
+  const baked = ITEMS.map(it => ({ ...it, url: getSavedLink(it.id) }));
+  const docHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML
+    .replace(/const ITEMS = \[[\s\S]*?\];\n\nconst SVGS/, `const ITEMS = ${JSON.stringify(baked, null, 2)};\n\nconst SVGS`);
+  const blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "index.html";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  showToast("배포용 index.html을 저장했어요!");
+});
+
+render();
+</script>
+</body>
+</html>
